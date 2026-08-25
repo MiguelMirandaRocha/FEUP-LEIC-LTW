@@ -1,61 +1,28 @@
-# The Forge - Gym Website
+# The Forge
 
-## Overview
+<p align="center">
+  <img src="design/ui/main-page-menu.png" width="600"/>
+</p>
 
-The Forge is a gym management web application developed for the LTW course.
-
-The platform supports three core user roles: members, trainers, and administrators.
-Members can browse and enroll in classes, reserve equipment, and track their activity; trainers have public profiles and upcoming classes; and administrators oversee users, classes, and equipment.
-
-The system is being developed following the requirements of the course, including structured CSS, PHP with PDO, and role-based functionality.
-
-![Grade](https://img.shields.io/badge/Grade-18.8%2F20-1E90FF?style=for-the-badge&labelColor=21262d)
+![Project Grade](https://img.shields.io/badge/Project_Grade-18.8%2F20-1E90FF?style=for-the-badge&labelColor=21262d)
 ![Course](https://img.shields.io/badge/Course-LTW-1E90FF?style=for-the-badge&labelColor=21262d)
+![Course Grade](https://img.shields.io/badge/Course_Grade-15%2F20-1E90FF?style=for-the-badge&labelColor=21262d)
 ![Year](https://img.shields.io/badge/Year-2025%2F26-1E90FF?style=for-the-badge&labelColor=21262d)
 
+## Project Description
 
-## Features
+The Forge is a gym management website built with PHP, SQLite, and JS/CSS. It supports three roles — members, trainers and administrators; class scheduling and enrollment; equipment reservations; membership plans; trainer profiles; an admin analytics dashboard and finally a REST API. Security practices include prepared statements, session-based auth, password hashing, output escaping and CSRF protection on all state-changing forms.
 
-**All users:**
-- [x] Register a new account.
-- [x] Log in and out.
-- [x] Edit their profile, including name, username, password, and profile photo.
+This was a 3-person team project (myself (up202405484@edu.fe.up.pt), Pedro Teixeira (up202404987@edu.fe.up.pt) and Rafael Silva (up202406334@edu.fe.up.pt)) for the Laboratório de Tecnologias Web (LTW) course unit, FEUP, 2025/26.
 
-**Members:**
+The full delivered README — features checklist, credentials, project structure, and security notes as submitted to the teacher was kept in [`Delivered_Readme.md`](./Delivered_Readme.md).
 
-- [x] Browse the schedule of available fitness classes, filtering by type, trainer, day, or time.
-- [x] Enroll in and cancel enrollment from upcoming classes, subject to capacity limits.
-- [x] View trainer profiles, including their specializations and the classes they teach.
-- [x] Check the current availability of equipment in the main training area.
-- [x] Reserve equipment and manage upcoming reservations.
-- [x] Leave ratings and reviews for classes they have attended.
+> This repository is a personal mirror (with full commit history preserved) of the original group submission on the FEUP org repo.
 
-**Trainers:**
-- [x] Manage their public profile, including bio, specializations, and certifications.
-- [x] View the roster of members enrolled in their classes.
-- [x] Track and manage their assigned class schedule.
+## My Contribution
 
-**Admins:**
-
-- [x] Manage members and trainers (update details, roles, status, and subscriptions).
-- [x] Manage the class catalog (create, edit, and remove classes) and assign trainers to them.
-- [x] Manage equipment in the main training area (add, update availability status, and remove items).
-- [x] Create, pin, and delete announcements/news posts.
-- [x] Elevate a user to admin status.
-- [x] Oversee and ensure the smooth operation of the entire system.
-
-**Extra:**
-
-- [x] Membership plans with upgrade, downgrade, and pause/freeze support.
-- [x] Waitlist for fully booked classes with automatic promotion.
-- [x] News and announcements system with pinned posts and full article pages.
-- [x] Equipment reservations with time-slot booking.
-- [x] Trainer public profiles with bio, specializations, and certifications.
-- [x] Admin analytics dashboard with key stats and attention alerts.
-- [x] Admin activity log and user data CSV export.
-- [x] CSRF token protection on all state-changing forms.
-- [x] REST API exposing class schedules, trainer profiles, and equipment availability.
-
+I designed the database schema early in the project, and built out authentication and member account areas, meaning the registration, login, logout, session handling, and also the "my-account" page - profile editing, photo upload, phone validation, streak traking...
+My contribution was smaller in scope than Pedro's or Rafael's, as most of my work landed in the project's foundational phase. 
 
 ## Running
 
@@ -68,89 +35,3 @@ php -S localhost:9000
 ```
 
 Then open [The Forge](http://localhost:9000/src/pages/index.php).
-
-
-## Credentials
-
-### Member
-- normal@gmail.com / NormalTest1!
-- basic@test.com / basic123
-- premium@test.com / premium123
-
-### Trainer
-- trainer@gmail.com / TrainerTest1!
-
-### Admin
-- admin@gmail.com / AdminTest1!
-
-
-## Project Structure
-
-- **src/pages/**  
-Contains the main application pages (entry points) that are directly accessed via the browser.
-
-- **src/templates/**  
-Holds reusable UI components and layout templates shared across multiple pages.
-
-- **src/style/**  
-Includes all CSS and styling files that define the visual appearance of the platform.
-
-- **src/actions/**  
-Contains server-side logic and request handlers (e.g., form submissions, database operations).
-
-- **src/scripts/**  
-Stores client-side JavaScript for interactivity and dynamic behavior.
-
-- **database/**  
-Includes database-related files such as schema definitions and population scripts.
-
-- **src/utils/**  
-Provides helper functions and utilities used across different parts of the project.
-
-- **docs/**  
-Contains project documentation, reports, and supporting written materials.
-
-- **design/**  
-Holds design assets, mockups, and visual references for the application.
-
-## Design and Mockups
-
-The project includes design assets and mockups used to guide the visual development of the platform.  
-These resources are available in the [`design/`](design/) folder, which is organized into subfolders such as [`ui/`](design/ui/), [`colors/`](design/colors/), and [`fonts/`](design/fonts/).
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- PHP
-- JavaScript
-- AJAX / JSON
-- SQLite
-- PDO
-
-## Security Measures
-
-The project includes the following security practices:
-
-- Use of prepared statements with PDO
-- Session-based authentication
-- Password hashing
-- Output escaping to mitigate XSS
-- Role-based access control
-
-## Extra project details
-> Faculdade de Engenharia da Universidade do Porto
->
-> Course Page: https://pages.up.pt/~up353972/page/courses/ltw/
->
-> Project Description: https://pages.up.pt/~up353972/page/courses/ltw/project/ 
-
-
-## Team LTW12G01
-
-| Name | Email |
-|------|-------|
-| Miguel Rocha | 202405484@up.pt |
-| Pedro Teixeira | 202404987@up.pt |
-| Rafael Silva | 202406334@up.pt |
-
